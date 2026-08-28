@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOVAxDAYtzy — Hapus Watermark TikTok, Instagram & YouTube</title>
+<meta name="description" content="NOVAxDAYtzy: alat online gratis untuk mengunduh video TikTok, Instagram Reels, dan YouTube tanpa watermark. Cepat, aman, tanpa install aplikasi.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://daytzy.github.io/novaxdaytzy.html">
+<meta name="google-site-verification" content="GANTI_DENGAN_KODE_VERIFIKASI_DARI_GOOGLE_SEARCH_CONSOLE">
+<meta property="og:title" content="NOVAxDAYtzy — Hapus Watermark Video">
+<meta property="og:description" content="Unduh video TikTok, Instagram, dan YouTube tanpa watermark. Gratis & cepat.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Chakra+Petch:wght@400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#08050f;
+    --panel:#120a24;
+    --panel2:#180f30;
+    --purple:#b026ff;
+    --magenta:#ff2ec4;
+    --text:#e9defc;
+    --muted:#8c7aad;
+    --line:#33204f;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Chakra Petch', sans-serif;
+    min-height:100vh;
+    overflow-x:hidden;
+    background-image:
+      linear-gradient(rgba(176,38,255,.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(176,38,255,.05) 1px, transparent 1px);
+    background-size:40px 40px;
+  }
+  .glow-bg{
+    position:fixed; inset:0; z-index:-1;
+    background:radial-gradient(ellipse at 20% 0%, rgba(176,38,255,.25), transparent 55%),
+               radial-gradient(ellipse at 85% 100%, rgba(255,46,196,.18), transparent 50%);
+  }
+  header{ text-align:center; padding:64px 20px 32px; }
+  .logo{
+    font-family:'Orbitron', sans-serif;
+    font-weight:800;
+    font-size:clamp(2.2rem, 7vw, 3.6rem);
+    letter-spacing:2px;
+    color:#fff;
+    text-shadow:0 0 8px var(--purple), 0 0 24px rgba(176,38,255,.6);
+    position:relative;
+    display:inline-block;
+    animation:flicker 4s infinite;
+  }
+  .logo span{ color:var(--magenta); text-shadow:0 0 8px var(--magenta), 0 0 24px rgba(255,46,196,.6); }
+  @keyframes flicker{
+    0%,19%,21%,23%,80%,100%{opacity:1;}
+    20%,22%{opacity:.55;}
+  }
+  .tagline{ color:var(--muted); margin-top:14px; font-size:.95rem; letter-spacing:1px; }
+  .tagline b{ color:var(--purple); }
+
+  main{ max-width:640px; margin:0 auto; padding:0 20px 80px; }
+  .tabs{ display:flex; gap:10px; margin-bottom:18px; }
+  .tab{
+    flex:1; text-align:center; padding:12px 8px;
+    background:var(--panel); border:1px solid var(--line); border-radius:8px;
+    cursor:pointer; font-weight:600; font-size:.85rem; letter-spacing:.5px;
+    color:var(--muted); transition:.2s;
+  }
+  .tab.active{
+    color:#fff; border-color:var(--purple);
+    box-shadow:0 0 14px rgba(176,38,255,.45), inset 0 0 14px rgba(176,38,255,.15);
+    background:var(--panel2);
+  }
+
+  .panel{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:24px;
+    box-shadow:0 0 30px rgba(176,38,255,.08);
+  }
+  .prompt-row{ display:flex; align-items:center; gap:10px; background:#05030b; border:1px solid var(--line); border-radius:8px; padding:12px 14px; }
+  .prompt-row span{ color:var(--purple); font-family:'Share Tech Mono', monospace; }
+  input#url{
+    flex:1; background:transparent; border:none; outline:none;
+    color:var(--text); font-family:'Share Tech Mono', monospace; font-size:.95rem;
+  }
+  input#url::placeholder{ color:#5b4a78; }
+
+  button#run{
+    width:100%; margin-top:16px; padding:14px;
+    background:linear-gradient(90deg, var(--purple), var(--magenta));
+    border:none; border-radius:8px; color:#fff; font-weight:700;
+    font-family:'Orbitron', sans-serif; letter-spacing:1px; font-size:.85rem;
+    cursor:pointer; transition:.2s;
+  }
+  button#run:hover{ filter:brightness(1.15); box-shadow:0 0 20px rgba(176,38,255,.5); }
+  button#run:disabled{ opacity:.5; cursor:not-allowed; }
+
+  .log{
+    margin-top:18px; background:#05030b; border:1px solid var(--line); border-radius:8px;
+    padding:14px; font-family:'Share Tech Mono', monospace; font-size:.8rem;
+    color:#7de89a; min-height:20px; display:none; line-height:1.6;
+  }
+  .log.show{ display:block; }
+  .log .err{ color:#ff6188; }
+  .log .ok{ color:#7de89a; }
+
+  .result{ margin-top:18px; display:none; }
+  .result.show{ display:block; }
+  .result video, .result img{ width:100%; border-radius:8px; border:1px solid var(--line); }
+  .dl{
+    display:block; text-align:center; margin-top:12px; padding:12px;
+    background:var(--panel2); border:1px solid var(--purple); border-radius:8px;
+    color:#fff; text-decoration:none; font-weight:600; letter-spacing:.5px;
+  }
+  .dl:hover{ box-shadow:0 0 16px rgba(176,38,255,.5); }
+
+  .notice{ margin-top:10px; font-size:.78rem; color:var(--muted); line-height:1.5; }
+  footer{ text-align:center; padding:30px; color:var(--muted); font-size:.8rem; }
+  footer b{ color:var(--purple); }
+
+  #site{ opacity:0; }
+  #site.reveal{ opacity:1; animation:fadeUp .8s ease forwards; }
+  @keyframes fadeUp{ from{ opacity:0; transform:translateY(14px);} to{ opacity:1; transform:translateY(0);} }
+
+  #intro{
+    position:fixed; inset:0; z-index:999;
+    background:#05030b;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:18px;
+    transition:opacity .6s ease, visibility .6s ease;
+  }
+  #intro.hide{ opacity:0; visibility:hidden; pointer-events:none; }
+  #intro::before{
+    content:''; position:absolute; inset:0;
+    background:radial-gradient(ellipse at 50% 40%, rgba(176,38,255,.3), transparent 60%);
+  }
+  .intro-logo{
+    font-family:'Orbitron', sans-serif; font-weight:800;
+    font-size:clamp(1.8rem, 8vw, 3.2rem); letter-spacing:3px; color:#fff;
+    text-shadow:0 0 10px var(--purple), 0 0 30px rgba(176,38,255,.7);
+    position:relative; z-index:1;
+    animation:glitchIn 1.6s ease forwards;
+  }
+  .intro-logo span{ color:var(--magenta); text-shadow:0 0 10px var(--magenta), 0 0 30px rgba(255,46,196,.7); }
+  @keyframes glitchIn{
+    0%{ opacity:0; letter-spacing:12px; filter:blur(6px); }
+    40%{ opacity:1; filter:blur(0); }
+    50%{ transform:translateX(-3px); }
+    55%{ transform:translateX(3px); }
+    60%{ transform:translateX(0); }
+    100%{ letter-spacing:3px; }
+  }
+  .intro-sub{
+    font-family:'Share Tech Mono', monospace; font-size:.8rem; letter-spacing:2px;
+    color:var(--muted); z-index:1; animation:blink 1.2s infinite;
+  }
+  @keyframes blink{ 50%{ opacity:.35; } }
+  .intro-bar{
+    width:220px; height:3px; background:var(--line); border-radius:2px;
+    overflow:hidden; z-index:1;
+  }
+  .intro-bar-fill{
+    height:100%; width:0%;
+    background:linear-gradient(90deg, var(--purple), var(--magenta));
+    box-shadow:0 0 10px var(--purple);
+    animation:loadBar 1.8s ease forwards;
+  }
+  @keyframes loadBar{ to{ width:100%; } }
+</style>
+</head>
+<body>
+<div class="glow-bg"></div>
+
+<div id="intro">
+  <div class="intro-logo">NOVA<span>×</span>DAYtzy</div>
+  <div class="intro-bar"><div class="intro-bar-fill" id="introBarFill"></div></div>
+</div>
+
+<div id="site">
+<header>
+  <div class="logo">NOVA<span>×</span>DAYtzy</div>
+  <div class="tagline">Unduh video tanpa watermark — <b>TikTok</b> · Instagram · YouTube</div>
+</header>
+
+<main>
+  <div class="tabs">
+    <div class="tab active" data-p="tiktok">TIKTOK</div>
+    <div class="tab" data-p="instagram">INSTAGRAM</div>
+    <div class="tab" data-p="youtube">YOUTUBE</div>
+  </div>
+
+  <div class="panel">
+    <div class="prompt-row">
+      <span>&gt;</span>
+      <input id="url" type="text" placeholder="Tempel link video TikTok di sini...">
+    </div>
+    <button id="run">EKSEKUSI // HAPUS WATERMARK</button>
+    <div class="log" id="log"></div>
+    <div class="result" id="result"></div>
+    <div class="notice" id="notice">Instagram hanya untuk post/reels publik (bukan akun private). YouTube bergantung pada layanan pihak ketiga yang bisa berhenti berfungsi sewaktu-waktu. Hanya gunakan pada konten milik sendiri atau yang kamu punya izin untuk mengunduhnya.</div>
+  </div>
+</main>
+
+<footer>NOVA<b>×</b>DAYtzy — dibuat oleh DAYtzy</footer>
+</div>
+
+<script>
+const introSub = null;
+
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('intro').classList.add('hide');
+    document.getElementById('site').classList.add('reveal');
+  }, 2000);
+});
+</script>
+
+
+<script>
+let platform = 'tiktok';
+const tabs = document.querySelectorAll('.tab');
+const urlInput = document.getElementById('url');
+const logEl = document.getElementById('log');
+const resultEl = document.getElementById('result');
+const runBtn = document.getElementById('run');
+
+const placeholders = {
+  tiktok: 'Tempel link video TikTok di sini...',
+  instagram: 'Tempel link Reels/Post Instagram di sini...',
+  youtube: 'Tempel link video YouTube di sini...'
+};
+
+tabs.forEach(t => t.addEventListener('click', () => {
+  tabs.forEach(x => x.classList.remove('active'));
+  t.classList.add('active');
+  platform = t.dataset.p;
+  urlInput.placeholder = placeholders[platform];
+  resultEl.classList.remove('show'); resultEl.innerHTML = '';
+  logEl.classList.remove('show'); logEl.innerHTML = '';
+}));
+
+function log(msg, cls){
+  logEl.classList.add('show');
+  logEl.innerHTML += `<div class="${cls||''}">&gt; ${msg}</div>`;
+  logEl.scrollTop = logEl.scrollHeight;
+}
+
+runBtn.addEventListener('click', async () => {
+  const url = urlInput.value.trim();
+  resultEl.classList.remove('show'); resultEl.innerHTML = '';
+  logEl.innerHTML = ''; logEl.classList.add('show');
+  if(!url){ log('URL tidak boleh kosong.', 'err'); return; }
+
+  runBtn.disabled = true;
+  log('Menghubungkan ke server...');
+
+  try{
+    if(platform === 'tiktok'){
+      log('Mengambil data video TikTok...');
+      const res = await fetch('https://www.tikwm.com/api/?url=' + encodeURIComponent(url));
+      const data = await res.json();
+      if(data.code !== 0 || !data.data){ throw new Error('Video tidak ditemukan atau link tidak valid.'); }
+      log('Watermark berhasil dihapus.', 'ok');
+      resultEl.innerHTML = `
+        <video controls src="${data.data.play}"></video>
+        <a class="dl" href="${data.data.play}" target="_blank" download>DOWNLOAD (NO WATERMARK)</a>`;
+      resultEl.classList.add('show');
+
+    } else if(platform === 'instagram'){
+      log('Membuka halaman post Instagram...');
+      const proxy = 'https://api.allorigins.win/raw?url=' + encodeURIComponent(url);
+      const res = await fetch(proxy);
+      if(!res.ok) throw new Error('Gagal mengambil halaman (proxy sedang down atau limit).');
+      const html = await res.text();
+      const doc = new DOMParser().parseFromString(html, 'text/html');
+      const videoTag = doc.querySelector('meta[property="og:video"]') || doc.querySelector('meta[property="og:video:secure_url"]');
+      const imgTag = doc.querySelector('meta[property="og:image"]');
+      if(videoTag && videoTag.content){
+        log('Video ditemukan.', 'ok');
+        resultEl.innerHTML = `
+          <video controls src="${videoTag.content}"></video>
+          <a class="dl" href="${videoTag.content}" target="_blank" download>DOWNLOAD VIDEO</a>`;
+        resultEl.classList.add('show');
+      } else if(imgTag && imgTag.content){
+        log('Ini post foto, bukan video.', 'ok');
+        resultEl.innerHTML = `
+          <img src="${imgTag.content}">
+          <a class="dl" href="${imgTag.content}" target="_blank" download>DOWNLOAD GAMBAR</a>`;
+        resultEl.classList.add('show');
+      } else {
+        throw new Error('Konten tidak ditemukan. Pastikan post bersifat publik (bukan akun private).');
+      }
+
+    } else if(platform === 'youtube'){
+      log('Meminta stream ke server pengunduh...');
+      const res = await fetch('https://api.cobalt.tools/api/json', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ url: url, vQuality: '720', isAudioOnly: false })
+      });
+      const data = await res.json();
+      if(data.status === 'error') throw new Error(data.text || 'Server pengunduh menolak permintaan.');
+      const link = data.url || (data.picker && data.picker[0] && data.picker[0].url);
+      if(!link) throw new Error('Link unduhan tidak ditemukan dari respons server.');
+      log('Video siap diunduh.', 'ok');
+      resultEl.innerHTML = `
+        <video controls src="${link}"></video>
+        <a class="dl" href="${link}" target="_blank" download>DOWNLOAD VIDEO</a>`;
+      resultEl.classList.add('show');
+    }
+  } catch(e){
+    log('Gagal: ' + e.message, 'err');
+  } finally {
+    runBtn.disabled = false;
+  }
+});
+</script>
+</body>
+</html>
